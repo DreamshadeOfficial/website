@@ -190,7 +190,7 @@
     var zones = [
       
       'assets/photos/bg-shl.jpg?v=1b8181d537',
-      
+      'assets/photos/bg-smp.jpg?v=eb5f1cca9b',
       'assets/photos/bg-1.jpg?v=6729426035',
       'assets/photos/bg-2.jpg?v=0486d98357',
       'assets/photos/bg-3.jpg?v=74a3de898e',
