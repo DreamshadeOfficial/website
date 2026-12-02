@@ -183,15 +183,15 @@
     holder.insertBefore(canvas, holder.firstChild);
 
     // the photos behind the page, top to bottom in the order of the album (duality, stasis, threshold, escapism, eternity):
-    // the moodboard photos are always there (bg-1 sand, bg-2 hand behind glass, bg-3 multiple exposure, bg-5 tattoo, bg-6 hand in the light);
-    // each cover joins when its single (or the album) is announced, so the final site has them all (Gian, 26.11).
-    //  is written only if the photo exists: SMP and album join as soon as their bg-*.jpg is added.
+    // the moodboard photos are always there (bg-2 hand behind glass, bg-3 multiple exposure, bg-5 tattoo, bg-6 hand in the light);
+    // bg-smp, the real Self-Made Paradise photo, is always there too: it replaces bg-1, the AI sand placeholder (Gian, 02.12);
+    // the other covers join when their single (or the album) is announced, so the final site has them all (Gian, 26.11).
+    //  is written only if the photo exists: the album joins as soon as its bg-*.jpg is added.
     // bg-4 (the eye) is the End of the Sky photo, the same as bg-eots: it is not used before EOTS is announced.
     var zones = [
       
       'assets/photos/bg-shl.jpg?v=1b8181d537',
-      
-      'assets/photos/bg-1.jpg?v=6729426035',
+      'assets/photos/bg-smp.jpg?v=eb5f1cca9b',
       'assets/photos/bg-2.jpg?v=0486d98357',
       'assets/photos/bg-3.jpg?v=74a3de898e',
       
