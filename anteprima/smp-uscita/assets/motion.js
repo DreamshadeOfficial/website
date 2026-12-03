@@ -184,8 +184,8 @@
 
     // the photos behind the page, top to bottom in the order of the album (duality, stasis, threshold, escapism, eternity):
     // the moodboard photos are always there (bg-2 hand behind glass, bg-3 multiple exposure, bg-5 tattoo, bg-6 hand in the light);
-    // bg-smp, the real Self-Made Paradise photo, is always there too: it replaces bg-1, the AI sand placeholder (Gian, 02.12);
-    // the other covers join when their single (or the album) is announced, so the final site has them all (Gian, 26.11).
+    // bg-1, the AI sand placeholder, is gone: bg-smp, the real Self-Made Paradise photo, takes its place (Gian, 02.12);
+    // each cover joins when its single (or the album) is announced, so the final site has them all (Gian, 26.11; SMP from 09.02, Gian 03.12).
     //  is written only if the photo exists: the album joins as soon as its bg-*.jpg is added.
     // bg-4 (the eye) is the End of the Sky photo, the same as bg-eots: it is not used before EOTS is announced.
     var zones = [
@@ -295,9 +295,11 @@
       canvas.height = Math.max(2, Math.round(window.innerHeight * k));
       gl.viewport(0, 0, canvas.width, canvas.height);
       gl.uniform1f(U.ca, canvas.width / canvas.height);
-      // photo k takes over at k/n of the way down the page
+      // the slices start where the ambient layer is fully visible (the opening photo has left, see --amb):
+      // the first photo (SHL) gets a whole slice where it can be seen, not one hidden behind the opening photo (Gian, 03.12)
       var max = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-      tops = zones.map(function (z, k) { return window.innerHeight * 0.5 + k * max / zones.length; });
+      var hero = document.querySelector('.hero'), s0 = hero ? Math.min(max, hero.offsetHeight * 0.7) : 0;
+      tops = zones.map(function (z, k) { return window.innerHeight * 0.5 + s0 + k * (max - s0) / zones.length; });
       // stasis: from the Music zone to the next block
       var mu = document.getElementById('music'), nx = document.getElementById('album') || document.getElementById('band');
       stasisA = mu ? mu.getBoundingClientRect().top + window.scrollY : -1;
