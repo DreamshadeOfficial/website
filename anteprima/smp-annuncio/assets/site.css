@@ -158,7 +158,9 @@ p { margin: 0; }
 .hero { padding: 0; min-height: min(100vh, 980px); display: flex; align-items: flex-end; overflow: hidden; margin-top: -58px; }
 .hero-media { position: absolute; inset: 0; will-change: transform; }
 .hero-img, .hero-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-.hero-img { object-fit: cover; object-position: 50% 22%; }
+/* wide screens: the band is at the left of the photo, the text on the backdrop at the right; tall screens: the band near the top */
+.hero-img { object-fit: cover; object-position: 0% 40%; }
+@media (max-aspect-ratio: 1/1) { .hero-img { object-position: 50% 0%; } }
 .hero-canvas { opacity: 0; transition: opacity .8s ease; }
 .depth-on .hero-canvas { opacity: 1; }
 /* the photo sinks into the page: dark at the top for the menu, night-0 at the bottom */
@@ -296,7 +298,8 @@ h2 + .verse { margin-top: 24px; }
 
 /* ---------- zone 5: band, catalogue, press, contact ---------- */
 .band { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; margin-top: 40px; }
-.band .ph { aspect-ratio: 4 / 3; }
+.band .ph { aspect-ratio: 4 / 5; }
+.band .ph.media img { opacity: 1; }
 .bio p + p { margin-top: 1em; }
 .bio { color: #c5cad6; }
 .bio-more { margin-top: 1em; }
@@ -386,7 +389,6 @@ h2 + .verse { margin-top: 24px; }
   .singles { grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
   .logo { width: 132px; }
   .hero { margin-top: -81px; min-height: 100svh; }
-  .hero-img { object-position: 50% 30%; }
   .hero-copy .wrap { justify-content: flex-start; }
   .hero::after { background: linear-gradient(180deg, rgba(5, 8, 11, .6) 0%, rgba(5, 8, 11, 0) 20%, rgba(5, 8, 11, 0) 58%, var(--night-0) 100%); }
   .burger { display: block; }
@@ -456,7 +458,7 @@ body::after { inset: -120px; }
 }
 .amb-photo div {
   width: 100%; height: 100%;
-  background: url(photos/hero-1400.jpg) 50% 46% / cover no-repeat;
+  background: url(photos/hero-1400.jpg) 22% 50% / cover no-repeat;
   filter: blur(3px) saturate(1.15);
 }
 .amb-light { position: absolute; border-radius: 50%; filter: blur(70px); mix-blend-mode: screen; opacity: calc((.35 + var(--amb, 0) * .65) * var(--lights, 1)); }
@@ -480,7 +482,7 @@ body::after { inset: -120px; }
   .amb-a { width: 90vw; height: 90vw; } .amb-b { width: 80vw; height: 80vw; } .amb-c { width: 40vw; height: 40vw; }
 }
 
-/* level 2: the ambient photo is drawn in WebGL (assets/motion.js?v=6723d5d49c) instead of the CSS one */
+/* level 2: the ambient photo is drawn in WebGL (assets/motion.js?v=5527b7db8f) instead of the CSS one */
 .amb-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: none; opacity: calc(var(--amb, 0) * .62 * var(--amb-k, 1)); mix-blend-mode: screen; }
 .ambient-gl .amb-canvas { display: block; }
 .ambient-gl .amb-photo { display: none; }

@@ -106,7 +106,7 @@
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, image);
     }
 
-    var ready = false, running = false, visible = true;
+    var ready = false, running = false, visible = true, loaded = '';
     var aspect = 0.8;
     var cur = { x: 0, y: 0 }, ptr = { x: 0, y: 0 }, lastMove = 0;
     var coarse = window.matchMedia('(hover: none)').matches;
@@ -148,6 +148,12 @@
       lastMove = performance.now();
     }, { passive: true });
     window.addEventListener('resize', function () { if (ready) resize(); });
+    // turning the phone or the window can swap the photo (tall / wide version): reload it with its own depth map
+    img.addEventListener('load', function () {
+      if (!ready || (img.currentSrc || img.src) === loaded) return;
+      ready = false;
+      if (running) { running = false; depth.start(); }
+    });
     if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { visible = e[0].isIntersecting; }).observe(hero);
 
     function load(src) {
@@ -160,7 +166,10 @@
         var go = function () { running = true; root.classList.add('depth-on'); requestAnimationFrame(frame); };
         if (ready) return go();
         var photo = img.currentSrc || img.src;
-        Promise.all([load(photo), load('assets/photos/hero-depth.jpg?v=e4ee8d3708')]).then(function (r) {
+        // each version of the photo has its own depth map
+        var map = /hero-verticale/.test(photo) ? 'assets/photos/hero-depth-verticale.jpg?v=52021feb4a' : 'assets/photos/hero-depth.jpg?v=51df6b804b';
+        loaded = photo;
+        Promise.all([load(photo), load(map)]).then(function (r) {
           aspect = r[0].naturalWidth / r[0].naturalHeight;
           texture(0, r[0]); texture(1, r[1]);
           gl.uniform1i(U.img, 0); gl.uniform1i(U.dep, 1);
