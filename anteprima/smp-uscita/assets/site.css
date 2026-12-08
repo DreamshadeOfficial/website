@@ -160,7 +160,7 @@ p { margin: 0; }
 .hero-img, .hero-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 /* wide screens: the band is at the left of the photo, the text on the backdrop at the right; tall screens: the band near the top */
 .hero-img { object-fit: cover; object-position: 0% 40%; }
-@media (max-aspect-ratio: 1/1) { .hero-img { object-position: 50% 0%; } }
+@media (max-aspect-ratio: 1/1) { .hero-img { object-position: 50% 50%; } }
 .hero-canvas { opacity: 0; transition: opacity .8s ease; }
 .depth-on .hero-canvas { opacity: 1; }
 /* the photo sinks into the page: dark at the top for the menu, night-0 at the bottom */
@@ -410,6 +410,20 @@ h2 + .verse { margin-top: 24px; }
   .legal { flex-direction: column; }
 }
 /* narrow phones: the button goes under the field, so the field keeps its full width and the hint stays readable */
+/* phone turned sideways: the screen is lower than the opening text. The opening grows with the text,
+   the text goes to the right and the band stays visible at the left (Gian, 08.12) */
+@media (orientation: landscape) and (max-height: 540px) {
+  .hero { min-height: 0; padding-top: 96px; }
+  .hero-media { top: 72px; }                 /* the photo starts below the menu, so no head is hidden */
+  .hero-copy { padding-bottom: 28px; }
+  .hero-copy .wrap { justify-content: flex-end; }
+  .hero-text { width: min(54%, 460px); }
+  .hero::after {
+    background:
+      linear-gradient(180deg, rgba(5, 8, 11, .55) 0%, rgba(5, 8, 11, 0) 25%, rgba(5, 8, 11, 0) 70%, var(--night-0) 100%),
+      linear-gradient(270deg, rgba(5, 8, 11, .6) 0%, rgba(5, 8, 11, 0) 60%);
+  }
+}
 @media (max-width: 520px) {
   .signup .formkit-fields { flex-direction: column; padding: 0; }
   .signup .formkit-input { padding: 14px 16px; }
@@ -482,7 +496,7 @@ body::after { inset: -120px; }
   .amb-a { width: 90vw; height: 90vw; } .amb-b { width: 80vw; height: 80vw; } .amb-c { width: 40vw; height: 40vw; }
 }
 
-/* level 2: the ambient photo is drawn in WebGL (assets/motion.js?v=5527b7db8f) instead of the CSS one */
+/* level 2: the ambient photo is drawn in WebGL (assets/motion.js?v=8bb7671583) instead of the CSS one */
 .amb-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: none; opacity: calc(var(--amb, 0) * .62 * var(--amb-k, 1)); mix-blend-mode: screen; }
 .ambient-gl .amb-canvas { display: block; }
 .ambient-gl .amb-photo { display: none; }

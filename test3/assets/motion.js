@@ -76,7 +76,7 @@
       '  vec2 q = c + (v - c) / zoom;',            // breathing zoom, inside the visible crop
       '  vec2 uv = offset + q * scale;',           // same crop as object-fit: cover
       '  float d = texture2D(dep, uv).r;',
-      '  uv += shift * (d - .3);',                 // .3 = the plane of the hand stays almost still
+      '  uv += shift * scale * (d - .3);',         // .3 = the plane of the hand stays almost still; scale: the same shift on screen whatever the crop
       '  gl_FragColor = texture2D(img, uv);',
       '}'
     ].join('\n');
@@ -106,7 +106,7 @@
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, image);
     }
 
-    var ready = false, running = false, visible = true, loaded = '';
+    var ready = false, running = false, visible = true, loaded = '', wanted = false, checked = false, failed = false;
     var aspect = 0.8;
     var cur = { x: 0, y: 0 }, ptr = { x: 0, y: 0 }, lastMove = 0;
     var coarse = window.matchMedia('(hover: none)').matches;
@@ -135,10 +135,19 @@
       var usePtr = !coarse && (t - lastMove < 4000);
       var tx = usePtr ? ptr.x : driftX, ty = usePtr ? ptr.y : driftY;
       cur.x += (tx - cur.x) * 0.045; cur.y += (ty - cur.y) * 0.045;
-      gl.uniform2f(U.shift, -cur.x * 0.06, -cur.y * 0.045);
+      // a quarter of the old shift: in the band photo the faces are small, a bigger shift smears them (08.12)
+      gl.uniform2f(U.shift, -cur.x * 0.015, -cur.y * 0.011);
       gl.uniform1f(U.zoom, 1.09 + Math.sin(s * 0.27) * 0.05);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      // first frame: if the canvas comes out black (texture refused, GPU out of memory) give the photo back
+      if (!checked) {
+        checked = true;
+        var px = new Uint8Array(4);
+        gl.readPixels(canvas.width >> 1, canvas.height >> 1, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px);
+        if (px[0] + px[1] + px[2] === 0 || gl.getError() !== gl.NO_ERROR) { failed = true; depth.stop(); }
+      }
     }
+    canvas.addEventListener('webglcontextlost', function () { failed = true; depth.stop(); });
 
     window.addEventListener('pointermove', function (e) {
       if (e.pointerType === 'touch') return;
@@ -149,34 +158,50 @@
     }, { passive: true });
     window.addEventListener('resize', function () { if (ready) resize(); });
     // turning the phone or the window can swap the photo (tall / wide version): reload it with its own depth map
+    // (the depth effect starts only once the <img> has picked and loaded its version: otherwise a phone could get
+    // the wide photo, whose centre is the empty backdrop, and the band would vanish when the canvas fades in)
     img.addEventListener('load', function () {
-      if (!ready || (img.currentSrc || img.src) === loaded) return;
-      ready = false;
-      if (running) { running = false; depth.start(); }
+      if ((img.currentSrc || img.src) === loaded) return;
+      ready = false; running = false; root.classList.remove('depth-on');
+      if (wanted) depth.start();
     });
     if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { visible = e[0].isIntersecting; }).observe(hero);
 
     function load(src) {
       return new Promise(function (ok, ko) { var i = new Image(); i.onload = function () { ok(i); }; i.onerror = ko; i.src = src; });
     }
+    // on phones the texture is kept within 2048 px: the tall photo (1800 x 2926) is too heavy for some GPUs
+    function small(image) {
+      var k = 2048 / Math.max(image.naturalWidth, image.naturalHeight);
+      if (!coarse || k >= 1) return image;
+      var c = document.createElement('canvas');
+      c.width = Math.round(image.naturalWidth * k); c.height = Math.round(image.naturalHeight * k);
+      c.getContext('2d').drawImage(image, 0, 0, c.width, c.height);
+      return c;
+    }
 
     return {
       start: function () {
+        if (failed) return;
+        wanted = true;
         if (running) return;
         var go = function () { running = true; root.classList.add('depth-on'); requestAnimationFrame(frame); };
         if (ready) return go();
-        var photo = img.currentSrc || img.src;
+        if (!img.complete || !img.currentSrc) return;       // the load listener above calls start again
+        var photo = img.currentSrc;
+        if (photo === loaded) return;                        // already loading this one
         // each version of the photo has its own depth map
-        var map = /hero-verticale/.test(photo) ? 'assets/photos/hero-depth-verticale.jpg?v=52021feb4a' : 'assets/photos/hero-depth.jpg?v=51df6b804b';
+        var map = /hero-verticale/.test(photo) ? 'assets/photos/hero-depth-verticale.jpg?v=5908ce5643' : 'assets/photos/hero-depth.jpg?v=51df6b804b';
         loaded = photo;
         Promise.all([load(photo), load(map)]).then(function (r) {
+          if (loaded !== photo || !wanted) return;           // the photo changed meanwhile, or the effect was turned off
           aspect = r[0].naturalWidth / r[0].naturalHeight;
-          texture(0, r[0]); texture(1, r[1]);
+          texture(0, small(r[0])); texture(1, r[1]); checked = false;
           gl.uniform1i(U.img, 0); gl.uniform1i(U.dep, 1);
           ready = true; resize(); go();
         }).catch(function () {});
       },
-      stop: function () { running = false; root.classList.remove('depth-on'); }
+      stop: function () { wanted = false; running = false; root.classList.remove('depth-on'); }
     };
   })();
 
