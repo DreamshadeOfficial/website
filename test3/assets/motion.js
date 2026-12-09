@@ -191,9 +191,7 @@
         var photo = img.currentSrc;
         if (photo === loaded) return;                        // already loading this one
         // each version of the photo has its own depth map
-        var map = /hero-c-/.test(photo) ? 'assets/photos/hero-depth-c.jpg?v=41c7bb8e2f'     // prove di grandezza C e F (09.12)
-          : /hero-f-/.test(photo) ? 'assets/photos/hero-depth-f.jpg?v=48e43a4b09'
-          : /hero-telefono/.test(photo) ? 'assets/photos/hero-depth-telefono.jpg?v=7ecf9a542a'
+        var map = /hero-telefono/.test(photo) ? 'assets/photos/hero-depth-telefono.jpg?v=7ecf9a542a'
           : /hero-verticale/.test(photo) ? 'assets/photos/hero-depth-verticale.jpg?v=5908ce5643' : 'assets/photos/hero-depth.jpg?v=51df6b804b';
         loaded = photo;
         Promise.all([load(photo), load(map)]).then(function (r) {
@@ -494,7 +492,8 @@
 
   function apply() {
     root.classList.toggle('motion', mode !== 'off');
-    if (mode === 'two' && depth) depth.start(); else if (depth) depth.stop();
+    // depth effect off (09.12, Gian: it deforms the band); the code stays for now
+    if (depth) depth.stop();
     if (mode === 'two' && ambient) ambient.start(); else if (ambient) ambient.stop();
     if (btn) btn.textContent = labels[mode];
     if (tune) tune.hidden = !(ambient && mode === 'two');

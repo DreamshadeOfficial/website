@@ -161,6 +161,7 @@ p { margin: 0; }
 /* wide screens: the band is at the left of the photo, the text on the backdrop at the right; tall screens: the band near the top */
 .hero-img { object-fit: cover; object-position: 0% 40%; }
 @media (max-aspect-ratio: 1/1) { .hero-img { object-position: 50% 50%; } }
+@media not (max-aspect-ratio: 1/1) { .hero-img.centro { object-position: 50% 40%; } }   /* PROVA 09.12: band al centro sugli schermi larghi */
 .hero-canvas { opacity: 0; transition: opacity .8s ease; }
 .depth-on .hero-canvas { opacity: 1; }
 /* the photo sinks into the page: dark at the top for the menu, night-0 at the bottom */
@@ -442,7 +443,7 @@ h2 + .verse { margin-top: 24px; }
 /* ---------- motion (see assets/motion.js) ---------- */
 /* level 1: the opening photo breathes */
 .motion .hero-img { animation: breathe 18s ease-in-out infinite alternate; }
-@keyframes breathe { from { transform: scale(1.02); } to { transform: scale(1.12); } }
+@keyframes breathe { from { transform: scale(1); } to { transform: scale(1.04); } }   /* 09.12: was 1.02–1.12, it cut the band at the edges */
 
 /* level 1: blocks rise into place as they enter the screen */
 .motion .reveal { opacity: 0; transform: translateY(22px); transition: opacity 1.1s ease, transform 1.1s cubic-bezier(.2, .7, .2, 1); }
@@ -496,7 +497,7 @@ body::after { inset: -120px; }
   .amb-a { width: 90vw; height: 90vw; } .amb-b { width: 80vw; height: 80vw; } .amb-c { width: 40vw; height: 40vw; }
 }
 
-/* level 2: the ambient photo is drawn in WebGL (assets/motion.js?v=6fe7e4249d) instead of the CSS one */
+/* level 2: the ambient photo is drawn in WebGL (assets/motion.js?v=4e885d56fc) instead of the CSS one */
 .amb-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: none; opacity: calc(var(--amb, 0) * .62 * var(--amb-k, 1)); mix-blend-mode: screen; }
 .ambient-gl .amb-canvas { display: block; }
 .ambient-gl .amb-photo { display: none; }
