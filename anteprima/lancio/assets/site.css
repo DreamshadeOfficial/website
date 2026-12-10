@@ -161,7 +161,9 @@ p { margin: 0; }
 /* wide screens: the band is at the left of the photo, the text on the backdrop at the right; tall screens: the band near the top */
 .hero-img { object-fit: cover; object-position: 50% 40%; }   /* 10.12: band in the middle (version H) */
 @media (max-aspect-ratio: 1/1) { .hero-img { object-position: 50% 50%; } }
-@media (orientation: landscape) and (max-height: 540px) { .hero-img { object-position: 0% 40%; } }   /* phone sideways: band at the left, text at the right */
+@media (orientation: landscape) and (max-height: 540px) { .hero-img { object-position: 0% 40%; } }
+/* tall tablets (iPad Pro): without the 980 px cap the opening became wider than tall and the heads went under the menu (10.12) */
+@media (max-aspect-ratio: 1/1) and (min-width: 761px) { .hero { min-height: 100svh; } }   /* phone sideways: band at the left, text at the right */
 .hero-canvas { opacity: 0; transition: opacity .8s ease; }
 .depth-on .hero-canvas { opacity: 1; }
 /* the photo sinks into the page: dark at the top for the menu, night-0 at the bottom */
