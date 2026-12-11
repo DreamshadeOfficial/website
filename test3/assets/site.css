@@ -357,6 +357,8 @@ h2 + .verse { margin-top: 24px; }
 .downloads { list-style: none; margin: 32px 0 0; padding: 0; border-top: 1px solid var(--line); }
 .downloads li { display: grid; grid-template-columns: 1fr auto; gap: 8px 24px; align-items: center; padding: 18px 0; border-bottom: 1px solid var(--line); }
 .downloads small { display: block; color: var(--mute); font-size: 13px; }
+.downloads .con-anteprima { display: flex; align-items: center; gap: 18px; }
+.downloads .con-anteprima img { width: 120px; height: 120px; object-fit: cover; flex: none; border: 1px solid var(--line); }
 .dl { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
 .dl a, .dl span {
   padding: 7px 12px; border: 1px solid var(--line);
@@ -482,7 +484,7 @@ body::after { inset: -120px; }
 }
 .amb-photo div {
   width: 100%; height: 100%;
-  background: url(photos/hero-1400.jpg) 22% 50% / cover no-repeat;
+  background: url(photos/hero-1400.jpg?v=16d460012c) 22% 50% / cover no-repeat;
   filter: blur(3px) saturate(1.15);
 }
 .amb-light { position: absolute; border-radius: 50%; filter: blur(70px); mix-blend-mode: screen; opacity: calc((.35 + var(--amb, 0) * .65) * var(--lights, 1)); }

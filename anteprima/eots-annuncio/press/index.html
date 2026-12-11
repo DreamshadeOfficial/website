@@ -6,7 +6,19 @@
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#05080b">
   <title>Dreamshade – Press kit</title>
-  <link rel="stylesheet" href="../assets/site.css?v=ce472a5965">
+  <link rel="stylesheet" href="../assets/site.css?v=bd16db4de1">
+<meta name="versione" content="f90b8d74df">
+<script>/* 11.12: GitHub Pages tiene le pagine in cache 10 minuti; se online c'è una versione nuova, la ricarica (una volta) */
+(function () {
+  try {
+    var mia = document.querySelector('meta[name="versione"]').content, k = 'ricaricata:' + location.pathname;
+    fetch(location.pathname, { cache: 'no-store' }).then(function (r) { return r.text(); }).then(function (t) {
+      var m = t.match(/name="versione" content="(\w+)"/);
+      if (m && m[1] !== mia && sessionStorage.getItem(k) !== m[1]) { sessionStorage.setItem(k, m[1]); location.reload(); }
+    }).catch(function () {});
+  } catch (e) {}
+})();
+</script>
 </head>
 <body>
 
@@ -29,7 +41,7 @@
       <div class="wrap">
       <ul class="downloads">
         <li>
-          <div>Band photos<small>JPG, medium and high resolution</small></div>
+          <div class="con-anteprima"><img src="dreamshade-band-photo-anteprima.jpg" alt="Dreamshade band photo" width="120" height="120" loading="lazy"><div>Band photos<small>JPG, medium and high resolution</small></div></div>
           <div class="dl"><a href="dreamshade-band-photo-1080.jpg" download="Dreamshade - Band photo 1080.jpg">JPG 1080 px</a><a href="dreamshade-band-photo-2160.jpg" download="Dreamshade - Band photo 2160.jpg">JPG 2160 px</a></div>
         </li>
         <li>

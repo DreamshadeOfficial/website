@@ -16,6 +16,18 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="assets/landing.css?v=81e336238e">
+<meta name="versione" content="fdd60e5b3d">
+<script>/* 11.12: GitHub Pages tiene le pagine in cache 10 minuti; se online c'è una versione nuova, la ricarica (una volta) */
+(function () {
+  try {
+    var mia = document.querySelector('meta[name="versione"]').content, k = 'ricaricata:' + location.pathname;
+    fetch(location.pathname, { cache: 'no-store' }).then(function (r) { return r.text(); }).then(function (t) {
+      var m = t.match(/name="versione" content="(\w+)"/);
+      if (m && m[1] !== mia && sessionStorage.getItem(k) !== m[1]) { sessionStorage.setItem(k, m[1]); location.reload(); }
+    }).catch(function () {});
+  } catch (e) {}
+})();
+</script>
 </head>
 <body>
 
