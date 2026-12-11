@@ -412,6 +412,8 @@ h2 + .verse { margin-top: 24px; }
   .top { backdrop-filter: none; background: rgba(5, 8, 11, .94); }
   .downloads li { grid-template-columns: 1fr; }
   .dl { justify-content: flex-start; }
+  .dl-foto { flex-direction: column; width: 120px; }   /* 11.12, Gian: the two photo buttons as wide as the thumbnail above */
+  .dl-foto a { text-align: center; padding-left: 0; padding-right: 0; }
   .legal { flex-direction: column; }
 }
 /* narrow phones: the button goes under the field, so the field keeps its full width and the hint stays readable */
@@ -450,9 +452,12 @@ h2 + .verse { margin-top: 24px; }
 @keyframes breathe { from { transform: scale(1); } to { transform: scale(1.04); } }   /* 09.12: was 1.02–1.12, it cut the band at the edges */
 /* phones: Gian set the distances menu–heads and feet–text (08–09.12) while the depth effect was on, and it zoomed
    the photo 1.04–1.14; with the effect off the phone keeps that same zoom (10.12) */
-@media (max-aspect-ratio: 3/5) {
+@media (max-aspect-ratio: 3/5), (orientation: portrait) and (max-width: 600px) {   /* 11.12: also phones whose browser bars make the screen wider than 3:5 (S24 with the Chrome bottom bar: 360×585) */
   .hero-img { transform: scale(1.09); }
   .motion .hero-img { animation-name: breathe-telefono; }
+  /* 11.12: on short phones the opening keeps the proportions of the phones where Gian set the distances (390×844):
+     the band is never cut by the menu or covered by the text; the button may need a short scroll */
+  .hero { min-height: max(100svh, 225vw); }
 }
 @keyframes breathe-telefono { from { transform: scale(1.04); } to { transform: scale(1.14); } }
 
