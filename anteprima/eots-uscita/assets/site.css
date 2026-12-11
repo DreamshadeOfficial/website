@@ -359,8 +359,10 @@ h2 + .verse { margin-top: 24px; }
 .downloads small { display: block; color: var(--mute); font-size: 13px; }
 .downloads .con-anteprima { display: flex; align-items: center; gap: 18px; }
 .downloads .con-anteprima img { width: 120px; height: 120px; object-fit: cover; flex: none; border: 1px solid var(--line); }
-.dl { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+/* 11.12, Gian: in each row all buttons the same width (the widest), so on two lines they line up */
+.dl { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 8px; justify-self: end; }
 .dl a, .dl span {
+  text-align: center;
   padding: 7px 12px; border: 1px solid var(--line);
   font-size: 11px; letter-spacing: .16em; text-transform: uppercase; text-decoration: none;
 }
@@ -411,9 +413,10 @@ h2 + .verse { margin-top: 24px; }
   /* blur on the bar would trap the fixed menu inside it */
   .top { backdrop-filter: none; background: rgba(5, 8, 11, .94); }
   .downloads li { grid-template-columns: 1fr; }
-  .dl { justify-content: flex-start; }
-  .dl-foto { flex-direction: column; width: 120px; }   /* 11.12, Gian: the two photo buttons as wide as the thumbnail above */
-  .dl-foto a { text-align: center; padding-left: 0; padding-right: 0; }
+  .dl { justify-self: start; }
+  .dl-4 { grid-auto-flow: row; grid-template-columns: 1fr 1fr; }
+  .dl-foto { grid-auto-flow: row; width: 120px; }   /* 11.12, Gian: the two photo buttons as wide as the thumbnail above */
+  .dl-foto a { padding-left: 0; padding-right: 0; }
   .legal { flex-direction: column; }
 }
 /* narrow phones: the button goes under the field, so the field keeps its full width and the hint stays readable */
