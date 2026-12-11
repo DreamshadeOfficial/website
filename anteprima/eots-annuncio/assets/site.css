@@ -301,7 +301,7 @@ h2 + .verse { margin-top: 24px; }
 
 /* ---------- zone 5: band, catalogue, press, contact ---------- */
 .band { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; margin-top: 40px; }
-.band .ph { aspect-ratio: 4 / 5; }
+.band .ph { aspect-ratio: 1; }   /* 11.12, Gian: square, like the photo itself */
 .band .ph.media img { opacity: 1; }
 .bio p + p { margin-top: 1em; }
 .bio { color: #c5cad6; }
