@@ -16,7 +16,7 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="assets/site.css?v=d2ac29eb51">
-<meta name="versione" content="436b87c289">
+<meta name="versione" content="5971eee331">
 <script>/* 11.12: GitHub Pages tiene le pagine in cache 10 minuti; se online c'è una versione nuova, la ricarica (una volta) */
 (function () {
   try {
@@ -385,17 +385,43 @@
     })();
   </script>
   <script>
-    // bio: Read more opens the rest of the text, Read less closes it
+    // bio: Read more opens the rest of the text, Read less closes it.
+    // With photo and text side by side, the closed text shows whole paragraphs down to the bottom of the photo (Gian, 15.12)
     (function () {
       var b = document.querySelector('.more-btn');
       if (!b) return;
       var more = document.getElementById(b.getAttribute('aria-controls'));
+      var parts = [].slice.call(more.children);
+      var photo = document.querySelector('.band-photo');
+      var open = false;
+      function layout() {
+        parts.forEach(function (p) { p.style.display = ''; });
+        more.hidden = false;
+        b.hidden = false;
+        if (open) return;
+        var side = photo && photo.getBoundingClientRect().right <= b.getBoundingClientRect().left;
+        parts.forEach(function (p) { p.style.display = 'none'; });
+        var shown = 0;
+        if (side) {
+          var bottom = photo.getBoundingClientRect().bottom;
+          for (; shown < parts.length; shown++) {
+            parts[shown].style.display = '';
+            if (b.getBoundingClientRect().bottom > bottom) { parts[shown].style.display = 'none'; break; }
+          }
+        }
+        more.hidden = shown === 0;
+        b.hidden = shown === parts.length;
+      }
       b.addEventListener('click', function () {
-        var open = more.hidden;
-        more.hidden = !open;
+        open = !open;
         b.setAttribute('aria-expanded', open);
         b.textContent = open ? 'Read less' : 'Read more';
+        layout();
       });
+      window.addEventListener('resize', layout);
+      window.addEventListener('load', layout);
+      if (document.fonts) document.fonts.ready.then(layout);
+      layout();
     })();
   </script>
   <script>
