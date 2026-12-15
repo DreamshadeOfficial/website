@@ -492,7 +492,7 @@ body::after { inset: -120px; }
 }
 .amb-photo div {
   width: 100%; height: 100%;
-  background: url(photos/hero-1400.jpg?v=16d460012c) 22% 50% / cover no-repeat;
+  background: url(photos/hero-1400.jpg?v=ee541d8754) 22% 50% / cover no-repeat;
   filter: blur(3px) saturate(1.15);
 }
 .amb-light { position: absolute; border-radius: 50%; filter: blur(70px); mix-blend-mode: screen; opacity: calc((.35 + var(--amb, 0) * .65) * var(--lights, 1)); }
