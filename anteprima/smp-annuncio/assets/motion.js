@@ -48,9 +48,10 @@
       ticking = false;
       var y = mode === 'off' ? 0 : Math.min(window.scrollY, hero.offsetHeight) * 0.3;
       media.style.transform = 'translate3d(0,' + y.toFixed(1) + 'px,0)';
-      // ambient layer: fades in as the opening photo leaves, then follows the scroll of the whole page
+      // ambient layer: fades in as the opening photo leaves, then follows the scroll of the whole page.
+      // The first 25% of the scroll leaves the photo untouched, then 0 → 1 by 70% as before (Gian, 15.12)
       var max = document.documentElement.scrollHeight - window.innerHeight;
-      root.style.setProperty('--amb', Math.min(1, window.scrollY / (hero.offsetHeight * 0.7)).toFixed(3));
+      root.style.setProperty('--amb', Math.max(0, Math.min(1, (window.scrollY - hero.offsetHeight * 0.25) / (hero.offsetHeight * 0.45))).toFixed(3));
       root.style.setProperty('--sp', (max > 0 ? window.scrollY / max : 0).toFixed(4));
     });
   }
