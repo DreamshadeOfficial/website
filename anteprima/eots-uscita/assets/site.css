@@ -303,6 +303,8 @@ h2 + .verse { margin-top: 24px; }
 .band { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; margin-top: 40px; }
 .band .ph { aspect-ratio: 1; }   /* 11.12, Gian: square, like the photo itself */
 .band .ph.media img { opacity: 1; }
+.band-fig { margin: 0; }
+.credit { margin-top: 10px; color: var(--mute); font-size: 12px; letter-spacing: .02em; }   /* 15.12, Gian: photo credit under the bio photo */
 .bio p + p { margin-top: 1em; }
 .bio { color: #c5cad6; }
 .bio-more { margin-top: 1em; }
