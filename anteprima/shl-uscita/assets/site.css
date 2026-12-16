@@ -468,8 +468,14 @@ h2 + .verse { margin-top: 24px; }
   /* 11.12: on short phones the opening keeps the proportions of the phones where Gian set the distances (390×844):
      the band is never cut by the menu or covered by the text; the button may need a short scroll */
   .hero { min-height: max(100svh, 225vw); }
-  /* 16.12, Gian: less space between «Out now» and the cover below (it was about 200px) */
-  #music { padding-top: 24px; }
+  /* 17.12, Gian (version A): under the opening text the same step as between cover and verse (32px, the gap of .single).
+     The opening ends 32px under the text: shorter by the old bottom margin minus 32px; the photo keeps its size and
+     framing (it runs on under the cut) and the text keeps its distance from the band. Before: 108px, 187px with the line */
+  .hero { --sotto: clamp(48px, 10vh, 110px); min-height: calc(max(100svh, 225vw) - var(--sotto) + 32px); }
+  .hero-media { bottom: calc(32px - var(--sotto)); }
+  .hero-copy { padding-bottom: 32px; }
+  #music { padding-top: 0; }
+  .hero + .horizon + section { padding-top: 32px; }   /* releases with the album: 32px above the line, 32px under it */
 }
 @keyframes breathe-telefono { from { transform: scale(1.04); } to { transform: scale(1.14); } }
 
