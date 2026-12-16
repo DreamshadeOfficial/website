@@ -15,8 +15,8 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="assets/site.css?v=3a05b8d205">
-<meta name="versione" content="e6c1c0215c">
+  <link rel="stylesheet" href="assets/site.css?v=e79136b9cd">
+<meta name="versione" content="d4c57322ab">
 <script>/* 11.12: GitHub Pages tiene le pagine in cache 10 minuti; se online c'è una versione nuova, la ricarica (una volta) */
 (function () {
   try {
@@ -392,6 +392,30 @@
         var today = document.documentElement.dataset.oggi ? new Date(document.documentElement.dataset.oggi + 'T00:00:00') : new Date();
         var nights = Math.ceil((new Date(el.dataset.release + 'T00:00:00') - today) / 86400000);
         el.textContent = nights > 0 ? nights : 0;
+      });
+    })();
+  </script>
+  <script>
+    // the verse under the cover types itself, letter by letter, as on the landing (Gian, 16.12):
+    // it starts when it comes into view; its height is kept, so nothing below moves
+    (function () {
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      document.querySelectorAll('.verse p').forEach(function (p) {
+        var all = p.innerHTML.split(/<br\s*\/?>/i).map(function (s) { return s.trim(); }).join('\n'), i = 0;
+        if (reduce || !('IntersectionObserver' in window)) return;
+        p.style.minHeight = p.offsetHeight + 'px';
+        p.innerHTML = '<i class="caret"></i>';
+        function type() {
+          i++;
+          p.innerHTML = all.slice(0, i).replace(/\n/g, '<br>') + '<i class="caret"></i>';
+          if (i < all.length) setTimeout(type, all[i - 1] === '\n' ? 150 : 6 + Math.random() * 10);
+        }
+        var seen = new IntersectionObserver(function (e) {
+          if (!e[0].isIntersecting) return;
+          seen.disconnect();
+          setTimeout(type, 300);
+        }, { threshold: 0.6 });
+        seen.observe(p);
       });
     })();
   </script>

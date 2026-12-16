@@ -197,6 +197,9 @@ p { margin: 0; }
 .verse { margin: 0; }
 .verse p { margin: 0; font-size: clamp(20px, 2.2vw, 28px); line-height: 1.35; font-style: italic; color: var(--ink); }
 .verse + .btns { margin-top: 28px; }
+/* 16.12, Gian: the verse types itself as on the landing (same speed and caret, the size stays the site's) */
+.verse .caret { display: inline-block; width: .55em; height: 1.05em; margin-left: 2px; vertical-align: -.15em; background: var(--ink); animation: caret 1s steps(1) infinite; }
+@keyframes caret { 50% { opacity: 0; } }
 h2 + .verse { margin-top: 24px; }
 .ph.media.cover img { opacity: 1; }
 /* Listen: one button to the ffm link, with the first three services and how many more */
@@ -317,6 +320,8 @@ h2 + .verse { margin-top: 24px; }
 .sub { margin-top: clamp(72px, 11vh, 120px); }
 .sub > .lede { margin-top: 10px; }
 .signup-zone .sub { margin-top: 0; }
+/* 16.12, Gian: right after the horizon the newsletter has no top line (it was line, empty space, line) */
+.horizon + .signup-zone .signup { border-top: 0; padding-top: 0; }
 
 .strip.covers li { flex: 0 0 min(44vw, 200px); }
 .strip.covers a, .strip.covers div { display: block; text-decoration: none; }
@@ -463,6 +468,8 @@ h2 + .verse { margin-top: 24px; }
   /* 11.12: on short phones the opening keeps the proportions of the phones where Gian set the distances (390×844):
      the band is never cut by the menu or covered by the text; the button may need a short scroll */
   .hero { min-height: max(100svh, 225vw); }
+  /* 16.12, Gian: less space between «Out now» and the cover below (it was about 200px) */
+  #music { padding-top: 24px; }
 }
 @keyframes breathe-telefono { from { transform: scale(1.04); } to { transform: scale(1.14); } }
 
