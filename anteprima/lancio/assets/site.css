@@ -153,6 +153,12 @@ p { margin: 0; }
 #music, #album, #tour, #merch, #band { background: linear-gradient(180deg, var(--prev) 0, var(--bg) 240px); }
 #merch { padding-top: 0; }
 .signup-zone + #merch { padding-top: clamp(72px, 12vh, 130px); }   /* without Tour, Merch follows the newsletter */
+/* 18.12, Gian (no strange spaces, no empty zones): the newsletter zone had no colour and showed a darker band
+   with hard edges; now it keeps the tone of the zone before it, and the zone after starts from that tone */
+#music ~ .signup-zone { background: var(--night-1); }
+#album ~ .signup-zone { background: var(--night-2); }
+#music ~ .signup-zone + section { --prev: var(--night-1); }
+#album ~ .signup-zone + section { --prev: var(--night-2); }
 
 /* ---------- zone 1: opening ---------- */
 .hero { padding: 0; min-height: min(100vh, 980px); display: flex; align-items: flex-end; overflow: hidden; margin-top: -58px; }
