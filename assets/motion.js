@@ -48,9 +48,10 @@
       ticking = false;
       var y = mode === 'off' ? 0 : Math.min(window.scrollY, hero.offsetHeight) * 0.3;
       media.style.transform = 'translate3d(0,' + y.toFixed(1) + 'px,0)';
-      // ambient layer: fades in as the opening photo leaves, then follows the scroll of the whole page
+      // ambient layer: fades in as the opening photo leaves, then follows the scroll of the whole page.
+      // The first 25% of the scroll leaves the photo untouched, then 0 → 1 by 70% as before (Gian, 15.12)
       var max = document.documentElement.scrollHeight - window.innerHeight;
-      root.style.setProperty('--amb', Math.min(1, window.scrollY / (hero.offsetHeight * 0.7)).toFixed(3));
+      root.style.setProperty('--amb', Math.max(0, Math.min(1, (window.scrollY - hero.offsetHeight * 0.25) / (hero.offsetHeight * 0.45))).toFixed(3));
       root.style.setProperty('--sp', (max > 0 ? window.scrollY / max : 0).toFixed(4));
     });
   }
@@ -190,8 +191,8 @@
         var photo = img.currentSrc;
         if (photo === loaded) return;                        // already loading this one
         // each version of the photo has its own depth map
-        var map = /hero-telefono/.test(photo) ? 'assets/photos/hero-depth-telefono.jpg?v=b0b2054b5f'
-          : /hero-verticale/.test(photo) ? 'assets/photos/hero-depth-verticale.jpg?v=e884f2ee54' : 'assets/photos/hero-depth.jpg?v=e33dd36f20';
+        var map = /hero-telefono/.test(photo) ? 'assets/photos/hero-depth-telefono.jpg?v=09af69c67a'
+          : /hero-verticale/.test(photo) ? 'assets/photos/hero-depth-verticale.jpg?v=14156833b9' : 'assets/photos/hero-depth.jpg?v=1bf7bfcc92';
         loaded = photo;
         Promise.all([load(photo), load(map)]).then(function (r) {
           if (loaded !== photo || !wanted) return;           // the photo changed meanwhile, or the effect was turned off

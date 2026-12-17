@@ -197,6 +197,9 @@ p { margin: 0; }
 .verse { margin: 0; }
 .verse p { margin: 0; font-size: clamp(20px, 2.2vw, 28px); line-height: 1.35; font-style: italic; color: var(--ink); }
 .verse + .btns { margin-top: 28px; }
+/* 16.12, Gian: the verse types itself as on the landing (same speed and caret, the size stays the site's) */
+.verse .caret { display: inline-block; width: .55em; height: 1.05em; margin-left: 2px; vertical-align: -.15em; background: var(--ink); animation: caret 1s steps(1) infinite; }
+@keyframes caret { 50% { opacity: 0; } }
 h2 + .verse { margin-top: 24px; }
 .ph.media.cover img { opacity: 1; }
 /* Listen: one button to the ffm link, with the first three services and how many more */
@@ -303,6 +306,8 @@ h2 + .verse { margin-top: 24px; }
 .band { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; margin-top: 40px; }
 .band .ph { aspect-ratio: 1; }   /* 11.12, Gian: square, like the photo itself */
 .band .ph.media img { opacity: 1; }
+.band-fig { margin: 0; }
+.credit { margin-top: 10px; color: var(--mute); font-size: 12px; letter-spacing: .02em; }   /* 15.12, Gian: photo credit under the bio photo */
 .bio p + p { margin-top: 1em; }
 .bio { color: #c5cad6; }
 .bio-more { margin-top: 1em; }
@@ -315,6 +320,8 @@ h2 + .verse { margin-top: 24px; }
 .sub { margin-top: clamp(72px, 11vh, 120px); }
 .sub > .lede { margin-top: 10px; }
 .signup-zone .sub { margin-top: 0; }
+/* 16.12, Gian: right after the horizon the newsletter has no top line (it was line, empty space, line) */
+.horizon + .signup-zone .signup { border-top: 0; padding-top: 0; }
 
 .strip.covers li { flex: 0 0 min(44vw, 200px); }
 .strip.covers a, .strip.covers div { display: block; text-decoration: none; }
@@ -461,6 +468,14 @@ h2 + .verse { margin-top: 24px; }
   /* 11.12: on short phones the opening keeps the proportions of the phones where Gian set the distances (390×844):
      the band is never cut by the menu or covered by the text; the button may need a short scroll */
   .hero { min-height: max(100svh, 225vw); }
+  /* 17.12, Gian (version A): under the opening text the same step as between cover and verse (32px, the gap of .single).
+     The opening ends 32px under the text: shorter by the old bottom margin minus 32px; the photo keeps its size and
+     framing (it runs on under the cut) and the text keeps its distance from the band. Before: 108px, 187px with the line */
+  .hero { --sotto: clamp(48px, 10vh, 110px); min-height: calc(max(100svh, 225vw) - var(--sotto) + 32px); }
+  .hero-media { bottom: calc(32px - var(--sotto)); }
+  .hero-copy { padding-bottom: 32px; }
+  #music { padding-top: 0; }
+  .hero + .horizon + section { padding-top: 32px; }   /* releases with the album: 32px above the line, 32px under it */
 }
 @keyframes breathe-telefono { from { transform: scale(1.04); } to { transform: scale(1.14); } }
 
@@ -492,10 +507,11 @@ body::after { inset: -120px; }
 }
 .amb-photo div {
   width: 100%; height: 100%;
-  background: url(photos/hero-1400.jpg?v=16d460012c) 22% 50% / cover no-repeat;
+  background: url(photos/hero-1400.jpg?v=ee541d8754) 22% 50% / cover no-repeat;
   filter: blur(3px) saturate(1.15);
 }
-.amb-light { position: absolute; border-radius: 50%; filter: blur(70px); mix-blend-mode: screen; opacity: calc((.35 + var(--amb, 0) * .65) * var(--lights, 1)); }
+/* the lights too wait for the scroll: at the top the opening photo is clean (Gian, 15.12) */
+.amb-light { position: absolute; border-radius: 50%; filter: blur(70px); mix-blend-mode: screen; opacity: calc(var(--amb, 0) * var(--lights, 1)); }
 .amb-a { width: 46vw; height: 46vw; left: -12vw; top: 8vh; background: radial-gradient(circle, rgba(46, 163, 190, .26), rgba(46, 163, 190, 0) 68%); }
 .amb-b { width: 38vw; height: 38vw; right: -8vw; bottom: -6vh; background: radial-gradient(circle, rgba(34, 96, 150, .34), rgba(34, 96, 150, 0) 68%); }
 .amb-c { width: 16vw; height: 16vw; left: 58vw; top: 22vh; background: radial-gradient(circle, rgba(224, 134, 63, .24), rgba(224, 134, 63, 0) 70%); }
@@ -516,7 +532,7 @@ body::after { inset: -120px; }
   .amb-a { width: 90vw; height: 90vw; } .amb-b { width: 80vw; height: 80vw; } .amb-c { width: 40vw; height: 40vw; }
 }
 
-/* level 2: the ambient photo is drawn in WebGL (assets/motion.js?v=fb0981658a) instead of the CSS one */
+/* level 2: the ambient photo is drawn in WebGL (assets/motion.js?v=c04c6d68e7) instead of the CSS one */
 .amb-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: none; opacity: calc(var(--amb, 0) * .62 * var(--amb-k, 1)); mix-blend-mode: screen; }
 .ambient-gl .amb-canvas { display: block; }
 .ambient-gl .amb-photo { display: none; }
