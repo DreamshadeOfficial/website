@@ -209,7 +209,8 @@ p { margin: 0; }
 .cover { aspect-ratio: 1; }
 .single.solo { grid-template-columns: minmax(240px, 420px); margin-top: 0; }
 .single.solo-top { margin-top: 0; }
-.video-uscita { max-width: 760px; }   /* 18.12, Gian: the music video under «Watch the video» at the release of a single */
+/* 18.12, Gian: the music video at the release of a single; as wide as the page content (.wrap), so it is centred */
+.video-uscita { width: 100%; }
 /* a line from the song, in place of a description */
 .verse { margin: 0; }
 .verse p { margin: 0; font-size: clamp(20px, 2.2vw, 28px); line-height: 1.35; font-style: italic; color: var(--ink); }
@@ -255,7 +256,7 @@ h2 + .verse { margin-top: 24px; }
 .signup .formkit-submit:hover, .signup .formkit-submit:focus-visible { background: var(--ember) !important; color: var(--ink) !important; }
 .signup {
   display: grid; grid-template-columns: 1fr 1fr; gap: 20px 56px; align-items: center;
-  padding: 30px 0 26px;
+  padding: calc(1.5 * var(--u)) 0;   /* 18.12, Gian: inside the lines the same 1.5 steps as outside (was 30/26 px) */
   border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
 }
 .signup-text p { margin-top: 4px; color: var(--mute); font-size: 14px; }
