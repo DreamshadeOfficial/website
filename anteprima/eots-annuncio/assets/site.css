@@ -305,6 +305,13 @@ h2 + .verse { margin-top: 24px; }
 .formkit-powered-by-convertkit:hover { opacity: 1; color: var(--mute); }
 
 /* album map: the cover's tracklist, parts in roman numerals, released tracks lit */
+/* 18.12, Gian (proposal 1): the singles' covers between the album and the tracklist, three to a row, 2 steps above the map */
+.singoli { list-style: none; margin: calc(2 * var(--u)) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.singoli a { display: block; text-decoration: none; }
+.singoli img { display: block; width: 100%; height: auto; aspect-ratio: 1; border: 1px solid var(--line); }
+.singoli .t { display: block; margin-top: 12px; font-size: 14px; color: var(--ink); }
+.singoli .ascolta { display: block; margin-top: 4px; font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: var(--ember); }
+@media (max-width: 760px) { .singoli { gap: 12px; } .singoli .t { font-size: 12px; } }
 .map {
   margin-top: calc(2 * var(--u));   /* 18.12: a part of the zone, 2 steps (was 9% of the screen height) */
   display: grid; grid-template-columns: repeat(5, 1fr); gap: 28px 24px;
