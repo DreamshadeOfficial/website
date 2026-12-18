@@ -311,6 +311,10 @@ h2 + .verse { margin-top: 24px; }
 .map li.out .play { font-size: 13px; margin: 0 6px 0 4px; color: var(--ember); vertical-align: 3px; }
 .map li.out .dur { font-size: inherit; }
 .map li.out .t { display: block; font-size: 12px; line-height: 1.4; color: var(--mute); margin-bottom: 4px; }
+/* 18.12, Gian (proposta C): finché l'album non è uscito, i brani già usciti hanno il titolo chiaro e sotto «Listen ↗» in arancio,
+   per far capire che si clicca. Quando sono usciti tutti (album-uscita) la lista resta com'era. */
+.map:has(li:not(.out)) li.out .t { font-size: 14px; color: var(--ink); }
+.map:has(li:not(.out)) li.out .t::after { content: "Listen \2197"; display: block; margin-top: 4px; font-size: 10px; letter-spacing: .2em; color: var(--ember); }
 .motion .map li.out .play { animation: blink 2.4s steps(2, jump-none) infinite; }
 @keyframes blink { 50% { opacity: .25; } }
 
