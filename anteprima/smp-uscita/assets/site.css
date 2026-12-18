@@ -19,7 +19,12 @@
   --glow: #2ea3be;
   --sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;   /* the font of the single cover */
+  /* 18.12, Gian («buchi immensi»): one step for every vertical space. 40px, 32px on phones (the gap between cover and verse).
+     Inside a block: 1 step; between parts of a zone (Videos, Discography, Contact): 2 steps; between zones: 3 steps;
+     a dividing line sits in the middle of the 3 steps. Before: about 200px between zones on phones, 216px on computers */
+  --u: 40px;
 }
+@media (max-width: 760px) { :root { --u: 32px; } }
 
 * { box-sizing: border-box; }
 html { background: var(--night-0); scroll-behavior: smooth; }
@@ -88,7 +93,7 @@ img { display: block; max-width: 100%; height: auto; }
 .menu-open .burger span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
 /* ---------- shared ---------- */
-section { padding: clamp(72px, 12vh, 130px) 0; position: relative; }
+section { padding: calc(1.5 * var(--u)) 0; position: relative; }
 .eyebrow { margin: 0 0 20px; font-size: 11px; letter-spacing: .28em; text-transform: uppercase; color: var(--mute); }
 h1, h2, h3 { margin: 0; font-weight: 500; letter-spacing: -.02em; }
 h1 { font-size: clamp(38px, 7vw, 76px); line-height: 1.02; }
@@ -152,7 +157,10 @@ p { margin: 0; }
 #band  { --prev: var(--night-3); --bg: var(--night-4); --mute: #a7b4bb; --faint: #7d8d96; --line: rgba(241, 233, 224, .22); }
 #music, #album, #tour, #merch, #band { background: linear-gradient(180deg, var(--prev) 0, var(--bg) 240px); }
 #merch { padding-top: 0; }
-.signup-zone + #merch { padding-top: clamp(72px, 12vh, 130px); }   /* without Tour, Merch follows the newsletter */
+.signup-zone + #merch { padding-top: calc(1.5 * var(--u)); }   /* without Tour, Merch follows the newsletter */
+/* the newsletter's own lines divide the zones: no padding of its own, the zones around give 1.5 steps on each side */
+.signup-zone { padding: 0; }
+.horizon + .signup-zone { padding-top: calc(1.5 * var(--u)); }
 /* 18.12, Gian (no strange spaces, no empty zones): the newsletter zone had no colour and showed a darker band
    with hard edges; now it keeps the tone of the zone before it, and the zone after starts from that tone */
 #music ~ .signup-zone { background: var(--night-1); }
@@ -199,6 +207,7 @@ p { margin: 0; }
 .cover { aspect-ratio: 1; }
 .single.solo { grid-template-columns: minmax(240px, 420px); margin-top: 0; }
 .single.solo-top { margin-top: 0; }
+.video-uscita { max-width: 760px; }   /* 18.12, Gian: the music video under «Watch the video» at the release of a single */
 /* a line from the song, in place of a description */
 .verse { margin: 0; }
 .verse p { margin: 0; font-size: clamp(20px, 2.2vw, 28px); line-height: 1.35; font-style: italic; color: var(--ink); }
@@ -288,7 +297,7 @@ h2 + .verse { margin-top: 24px; }
 
 /* album map: the cover's tracklist, parts in roman numerals, released tracks lit */
 .map {
-  margin-top: clamp(56px, 9vh, 96px);
+  margin-top: calc(2 * var(--u));   /* 18.12: a part of the zone, 2 steps (was 9% of the screen height) */
   display: grid; grid-template-columns: repeat(5, 1fr); gap: 28px 24px;
   font-family: var(--mono); font-size: 13px; line-height: 1.5; color: var(--faint);
   border-top: 1px solid var(--line); padding-top: 22px;
@@ -323,7 +332,7 @@ h2 + .verse { margin-top: 24px; }
 .lineup li { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); }
 .lineup span:last-child { color: var(--mute); font-size: 14px; text-align: right; }
 
-.sub { margin-top: clamp(72px, 11vh, 120px); }
+.sub { margin-top: calc(2 * var(--u)); }
 .sub > .lede { margin-top: 10px; }
 .signup-zone .sub { margin-top: 0; }
 /* 16.12, Gian: right after the horizon the newsletter has no top line (it was line, empty space, line) */
