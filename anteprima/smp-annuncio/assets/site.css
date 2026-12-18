@@ -191,8 +191,8 @@ p { margin: 0; }
 .hero-copy .wrap { display: flex; justify-content: flex-end; }
 .hero-text { width: min(100%, 460px); }
 .hero .eyebrow { color: var(--ink); opacity: .75; }
-/* 18.12, Gian: «New album · out …» nella sezione dell'album in arancio */
-.album .eyebrow { color: var(--ember); }
+/* 18.12, Gian: nella sezione dell'album «New album» in arancio (solo quelle parole, non la data) */
+.album .eyebrow .accento { color: var(--ember); }
 /* the release date is the news: it must read at a glance */
 /* a long one-word title (the album) must fit the hero column */
 .hero h1.long { font-size: clamp(34px, 4.4vw, 58px); }
