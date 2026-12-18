@@ -209,6 +209,12 @@ p { margin: 0; }
 .cover { aspect-ratio: 1; }
 .single.solo { grid-template-columns: minmax(240px, 420px); margin-top: 0; }
 .single.solo-top { margin-top: 0; }
+/* 18.12, Gian (proposal 2): two singles one under the other on the computer go zig-zag, the second with the cover on the right,
+   2 steps apart; on the phone (one column) nothing changes */
+@media (min-width: 761px) {
+  .single.with-cover + .single.with-cover { margin-top: calc(2 * var(--u)); grid-template-columns: 1fr minmax(240px, 420px); }
+  .single.with-cover + .single.with-cover > .cover { order: 2; }
+}
 /* 18.12, Gian: the music video at the release of a single; as wide as the page content (.wrap), so it is centred */
 .video-uscita { width: 100%; }
 /* a line from the song, in place of a description */
