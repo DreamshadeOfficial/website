@@ -167,6 +167,7 @@ p { margin: 0; }
 #album ~ .signup-zone { background: var(--night-2); }
 #music ~ .signup-zone + section { --prev: var(--night-1); }
 #album ~ .signup-zone + section { --prev: var(--night-2); }
+#album + #band { --prev: var(--night-2); }   /* 19.12: without Tour and Merch, Band follows the album directly (album release) */
 
 /* ---------- zone 1: opening ---------- */
 .hero { padding: 0; min-height: min(100vh, 980px); display: flex; align-items: flex-end; overflow: hidden; margin-top: -58px; }
@@ -314,6 +315,12 @@ h2 + .verse { margin-top: 24px; }
 .singoli .t { display: block; margin-top: 12px; font-size: 14px; color: var(--ink); }
 .singoli .ascolta { display: block; margin-top: 4px; font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: var(--ember); }
 @media (max-width: 760px) { .singoli { --gap: 12px; } .singoli .t { font-size: 12px; } }
+/* 19.12, Gian: on the phone two covers are bigger, still in the middle (a third each looked small) */
+@media (max-width: 760px) { .singoli:has(> li:nth-child(2):last-child) li { flex-basis: 40%; } }
+/* 19.12, Gian: the two album buttons the same width, side by side or one under the other */
+.album .btns { display: inline-grid; grid-auto-flow: column; grid-auto-columns: 1fr; }
+.album .btns .btn { text-align: center; justify-content: center; }
+@media (max-width: 1023px) { .album .btns { grid-auto-flow: row; } }   /* side by side they need about 500 px */
 .map {
   margin-top: calc(2 * var(--u));   /* 18.12: a part of the zone, 2 steps (was 9% of the screen height) */
   display: grid; grid-template-columns: repeat(5, 1fr); gap: 28px 24px;
