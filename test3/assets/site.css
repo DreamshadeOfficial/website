@@ -340,6 +340,8 @@ h2 + .verse { margin-top: 24px; }
    per far capire che si clicca. Quando sono usciti tutti (album-uscita) la lista resta com'era. */
 .map:has(li:not(.out)) li.out .t { font-size: 14px; color: var(--ink); }
 .map:has(li:not(.out)) li.out .t::after { content: "Listen \2197"; display: block; margin-top: 4px; font-size: 10px; letter-spacing: .2em; color: var(--ember); }
+/* 19.12: from 761 to 959 px five columns do not fit (the page scrolled sideways up to 143 px): three columns, as two on the phone */
+@media (min-width: 761px) and (max-width: 959px) { .map { grid-template-columns: repeat(3, 1fr); } }
 .motion .map li.out .play { animation: blink 2.4s steps(2, jump-none) infinite; }
 @keyframes blink { 50% { opacity: .25; } }
 
