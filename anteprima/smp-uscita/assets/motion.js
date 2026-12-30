@@ -220,7 +220,7 @@
 
     // the photos behind the page, top to bottom in the order of the album (duality, stasis, threshold, escapism, eternity):
     // the moodboard photos are always there (bg-2 hand behind glass, bg-3 multiple exposure, bg-5 tattoo, bg-6 hand in the light);
-    // 30.12: bg-5 and bg-6 are now the real eternity photos of Studio Kilo (ETRNT_1 head from behind, ETRNT_2 hand), no longer the moodboard ones;
+    // 30.12: bg-5 and bg-6 are now the real eternity photos of Studio Kilo (ETRNT_1 head from behind, ETRNT_2 hand) and bg-2 the threshold one (TRSHLD), no longer the moodboard ones: only bg-3 still is;
     // bg-1, the AI sand placeholder, is gone: bg-smp, the real Self-Made Paradise photo, takes its place (Gian, 02.12);
     // each cover joins when its single (or the album) is announced, so the final site has them all (Gian, 26.11; SMP from 09.02, Gian 03.12).
     //  is written only if the photo exists: the album joins as soon as its bg-*.jpg is added.
@@ -229,7 +229,7 @@
       
       'assets/photos/bg-shl.jpg?v=1b8181d537',
       'assets/photos/bg-smp.jpg?v=eb5f1cca9b',
-      'assets/photos/bg-2.jpg?v=0486d98357',
+      'assets/photos/bg-2.jpg?v=7fc9677bc3',
       'assets/photos/bg-3.jpg?v=74a3de898e',
       'assets/photos/bg-eots.jpg?v=167886c668',
       'assets/photos/bg-5.jpg?v=42fec5e749',
