@@ -219,19 +219,18 @@
     if (!gl) return null;
     holder.insertBefore(canvas, holder.firstChild);
 
-    // the photos behind the page, top to bottom in the order of the album (duality, stasis, threshold, escapism, eternity):
-    // the moodboard photos are always there (bg-2 hand behind glass, bg-3 multiple exposure, bg-5 tattoo, bg-6 hand in the light);
-    // 30.12: bg-5 and bg-6 are now the real eternity photos of Studio Kilo (ETRNT_1 head from behind, ETRNT_2 hand) and bg-2 the threshold one (TRSHLD), no longer the moodboard ones: only bg-3 still is;
-    // bg-1, the AI sand placeholder, is gone: bg-smp, the real Self-Made Paradise photo, takes its place (Gian, 02.12);
-    // each cover joins when its single (or the album) is announced, so the final site has them all (Gian, 26.11; SMP from 09.02, Gian 03.12).
-    //  is written only if the photo exists: the album joins as soon as its bg-*.jpg is added.
-    // bg-4 (the eye) is the End of the Sky photo, the same as bg-eots: it is not used before EOTS is announced.
+    // the photos behind the page, top to bottom: first the photo of the single of the moment, then the others in the order
+    // of the album (duality, stasis, threshold, escapism, eternity); once the album is out, only the order of the album (Gian, 30.12).
+    // bg-2 threshold (TRSHLD), bg-5 and bg-6 eternity (ETRNT_1 head from behind, ETRNT_2 hand): the real photos of Studio Kilo, always there.
+    // escapism (Gian) comes back between bg-2 and bg-eots as bg-3.jpg when the real photo arrives: the moodboard one is out (Gian, 30.12).
+    // each single cover joins when its single is announced, never before (Gian, 26.11; SMP from 09.02, Gian 03.12).
+    // The album cover is not used as a background (Gian, 30.12). A photo is written only if its file exists.
     var zones = [
+      
       
       'assets/photos/bg-shl.jpg?v=1b8181d537',
       
       'assets/photos/bg-2.jpg?v=7fc9677bc3',
-      'assets/photos/bg-3.jpg?v=74a3de898e',
       
       'assets/photos/bg-5.jpg?v=42fec5e749',
       'assets/photos/bg-6.jpg?v=3f6a5cd61e',
